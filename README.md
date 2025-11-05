@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+JSONデータから円グラフ・棒グラフを生成する Next.js アプリです。
 
 ## Getting Started
 
-First, run the development server:
+依存関係をインストールして、開発サーバーを起動します:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+ブラウザで http://localhost:3000 を開き、左側のテキストエリアに JSON を貼り付けて「描画」を押すと、右側にグラフが表示されます。
+
+対応フォーマット:
+
+```json
+{
+	"title": "任意のタイトル",
+		"type": "bar" | "bar-horizontal" | "pie",
+	"data": [
+			{ "X": "A", "Y": 10, "name": "東京" },
+			{ "X": "B", "Y": 20, "name": "大阪" },
+			{ "X": "C", "Y": 30, "name": "名古屋" }
+	]
+}
+```
+
+サンプル:
+
+```json
+{
+	"title": "売上サマリー",
+		"type": "bar-horizontal",
+	"data": [
+			{ "X": "1月", "Y": 120, "name": "東京" },
+			{ "X": "2月", "Y": 90, "name": "大阪" },
+			{ "X": "3月", "Y": 160, "name": "名古屋" }
+	]
+}
+```
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## 使用ライブラリ
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- react-chartjs-2 / Chart.js (グラフ描画)
+- Zod (JSONバリデーション)
+"# chart-ai" 
